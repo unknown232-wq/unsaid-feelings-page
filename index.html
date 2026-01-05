@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsaid thoughts</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef0;
+            text-align: center;
+            overflow: hidden;
+            
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 10;
+            position: relative;
+        }
+        h1 { color: 	#DC143C; }
+        .buttons { margin-top: 20px; }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .btn-oo { background-color: 	#800080; color: white; }
+        .btn-oo:hover { background-color: #808080; }
+        .btn-hindi { background-color: 		#088F8F; color: white; }
+        .btn-hindi:hover { background-color: #808080; }
+        
+        #mensahe { margin-top: 20px; font-weight: bold; font-size: 20px; }
+
+        
+        
+        .video-container {
+            display: none;
+            
+            margin-top: 20px;
+            width: 100%;
+            max-width: 300px;
+            
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>minahal mo ba talaga ako?</h1>
+        
+        <div class="buttons">
+            <button class="btn-oo" onclick="sagot('oo')">Oo</button>
+            <button class="btn-hindi" onclick="sagot('hindi')">Hindi</button>
+        </div>
+
+        <p id="mensahe"></p>
+
+        <!-- Video Containers -->
+        <div id="videoContainerOo" class="video-container">
+            <video id="videoOo" src="video-oo.mp4" playsinline></video>
+        </div>
+
+        <div id="videoContainerHindi" class="video-container">
+            <video id="videoHindi" src="video-hindi.mp4" playsinline></video>
+        </div>
+    </div>
+
+    <script>
+        function sagot(desisyon) {
+            const display = document.getElementById('mensahe');
+            
+            
+            const videoOo = document.getElementById('videoOo');
+            const videoHindi = document.getElementById('videoHindi');
+            
+            
+            const contOo = document.getElementById('videoContainerOo');
+            const contHindi = document.getElementById('videoContainerHindi');
+
+            
+            contOo.style.display = "none";
+            contHindi.style.display = "none";
+            videoOo.pause();
+            videoHindi.pause();
+            videoOo.currentTime = 0;
+            videoHindi.currentTime = 0;
+
+            if (desisyon === 'oo') {
+                display.innerText = "totoo ba? 🥹🥹";
+                display.style.color = "#d63384";
+                
+                
+                contOo.style.display = "block";
+                videoOo.play();
+            } else {
+                display.innerText = "ok lang, kaya to late game";
+                display.style.color = "#495057";
+                
+                
+                contHindi.style.display = "block";
+                videoHindi.play();
+            }
+        }
+
+        
+        const btnHindi = document.getElementById('btnHindi');
+        btnHindi.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - btnHindi.clientWidth);
+            const y = Math.random() * (window.innerHeight - btnHindi.clientHeight);
+            btnHindi.style.position = 'fixed';
+            btnHindi.style.left = x + 'px';
+            btnHindi.style.top = y + 'px';
+        });
+    </script>
+
+</body>
+</html>
